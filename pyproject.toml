@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lightrag-lite"
+version = "1.0.0"
+authors = [
+    {name = "LightRAG Lite Team"}
+]
+description = "LightRAG Lite: A lightweight, easy-to-integrate RAG framework"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "aiohttp>=3.8.0",
+    "networkx>=3.0",
+    "numpy>=1.24.0,<3.0.0",
+    "tiktoken>=0.5.0",
+    "tenacity>=8.0.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "nano-vectordb>=0.0.1",
+    "pipmaster>=0.1.0",
+    "json-repair>=0.7.0",
+    "httpx>=0.24.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/lightrag-lite"
+Documentation = "https://github.com/yourusername/lightrag-lite"
+Repository = "https://github.com/yourusername/lightrag-lite"
+
+[project.scripts]
+lightrag-web = "lightrag_web.app:main"
+
+[tool.setuptools.packages.find]
+include = ["lightrag*", "lightrag_web*"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+
+[tool.pyright]
+pythonVersion = "3.10"
+typeCheckingMode = "basic"
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.isort]
+profile = "black"
+line_length = 100
